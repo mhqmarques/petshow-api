@@ -2,6 +2,8 @@
 
 ## Instruções - API
 
+* NodeJS com Typescript
+* Utilizar o banco MySql e o ORM TypeORM
 * Utilizar JWT
 * Login
 * CRUD de raça
