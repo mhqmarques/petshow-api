@@ -7,11 +7,14 @@ export class Breed {
   id: number;
 
   @Column()
+  name: string;
+
+  @Column()
   description: string;
 
   constructor() {
     if(!this.id) {
-      this.id = Math.floor( Math.random() * Date.now() )
+      this.id = Math.floor((Math.random() * Date.now()) / 100000)
     }
   }
 }

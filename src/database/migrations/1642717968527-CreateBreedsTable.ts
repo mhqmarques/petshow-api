@@ -13,9 +13,13 @@ export class CreateBreedsTable1642717968527 implements MigrationInterface {
                         isPrimary: true
                     },
                     {
+                        name: "name",
+                        type: 'varchar(255)',
+                        isUnique: true
+                    },
+                    {
                         name: "description",
                         type: "varchar(255)",
-                        isUnique: true
                     },
                 ]
             })

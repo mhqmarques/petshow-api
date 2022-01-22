@@ -1,9 +1,7 @@
 import "reflect-metadata";
-import express from 'express';
-import "./database"
+import { app } from './app';
 
-const app = express();
 
-app.use(express.json())
+
 
 app.listen(3000, () => console.log('server is running!!'));

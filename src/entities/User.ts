@@ -17,7 +17,7 @@ export class User {
 
   constructor() {
     if(!this.id){
-      this.id = Math.floor(Math.random() * Date.now())
+      this.id = Math.floor((Math.random() * Date.now()) / 100000)
     }
   }
 
