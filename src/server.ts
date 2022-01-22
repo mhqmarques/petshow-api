@@ -1,6 +1,6 @@
 import "reflect-metadata";
 import express from 'express';
-import "../src/database"
+import "./database"
 
 const app = express();
 
