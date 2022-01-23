@@ -8,7 +8,7 @@ export class CreateBreedService {
   
   async execute({ name, description }: BreedRequest ): Promise<Breed | Error> {
      
-    if(await this.breedRepository.ormRepository.findOne({description})) {
+    if(await this.breedRepository.ormRepository.findOne({name})) {
       return new Error('Breed already exists')
     }
 

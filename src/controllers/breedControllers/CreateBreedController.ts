@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { BreedRepositoy } from "../../repositories/BreedRepository";
-import { CreateBreedService } from "../../services/BreedServices/CreateBreedService";
+import { CreateBreedService } from "../../services/breedServices/CreateBreedService";
 
 
 export const CreateBreedController = async (request: Request, response: Response) => {

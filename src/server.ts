@@ -1,7 +1,7 @@
 import "reflect-metadata";
 import { app } from './app';
 
+const port = 3000
 
 
-
-app.listen(3000, () => console.log('server is running!!'));
+app.listen(port, () => console.log(`server is running on port: ${port}!!`));

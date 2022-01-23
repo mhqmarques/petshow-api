@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { BreedRepositoy } from "../../repositories/BreedRepository";
-import { DeleteBreedService } from "../../services/BreedServices/DeleteBreedService";
+import { DeleteBreedService } from "../../services/breedServices/DeleteBreedService";
 
 
 export const DeleteBreedController = async (request: Request, response: Response) => {
