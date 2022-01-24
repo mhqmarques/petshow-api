@@ -1,4 +1,5 @@
-import {Entity, Column, PrimaryColumn, OneToMany} from 'typeorm';
+import {Entity, Column, PrimaryColumn, OneToMany, BeforeInsert, BeforeUpdate} from 'typeorm';
+import bcrypt from 'bcryptjs';
 import { Pet } from './Pet';
 
 @Entity('users')
@@ -18,6 +19,12 @@ export class User {
 
   @OneToMany(() => Pet, pet => pet.user)
   pets: Pet[];
+
+  @BeforeInsert()
+  @BeforeUpdate()
+  hashPassword() {
+    this.password = bcrypt.hashSync(this.password, 8)
+  }
 
   constructor() {
     if(!this.id){
