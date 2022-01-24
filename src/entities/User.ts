@@ -1,4 +1,5 @@
-import {Entity, Column, PrimaryColumn} from 'typeorm';
+import {Entity, Column, PrimaryColumn, OneToMany} from 'typeorm';
+import { Pet } from './Pet';
 
 @Entity('users')
 export class User {
@@ -14,6 +15,9 @@ export class User {
 
   @Column()
   password: string
+
+  @OneToMany(() => Pet, pet => pet.user)
+  pets: Pet[];
 
   constructor() {
     if(!this.id){

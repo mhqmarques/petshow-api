@@ -6,7 +6,9 @@ export class GetAllUsersService {
   constructor(private userRepository: UserRepository) {}
 
   async execute(): Promise<User[]> {
-    const users = this.userRepository.ormRepository.find();
+    const users = await this.userRepository.ormRepository.find({
+      relations: ['pets']
+    });
 
     return users
   }

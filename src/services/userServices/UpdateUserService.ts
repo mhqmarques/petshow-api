@@ -1,3 +1,4 @@
+import { UpdateUserRequest } from "../../@types/UpdateUserRequest";
 import { User } from "../../entities/User";
 import { UserRepository } from "../../repositories/UserRepository";
 
@@ -5,7 +6,7 @@ import { UserRepository } from "../../repositories/UserRepository";
 export class UpdateUserService {
   constructor(private userRepository: UserRepository) {}
 
-  async execute({ id, name, email, password }: User): Promise<User | Error> {
+  async execute({ id, name, password }: UpdateUserRequest): Promise<User | Error> {
     const user = await this.userRepository.ormRepository.findOne(id)
 
     if (!user) {
