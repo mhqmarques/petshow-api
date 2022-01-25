@@ -10,3 +10,7 @@
 * CRUD para pet
 * CRUD de donos dos pets
 * Collection do postman com os endpoints
+
+
+## Collection do postman com os endpoints:
+* https://documenter.getpostman.com/view/10987059/UVe9QocM
