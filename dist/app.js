@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.app = void 0;
+const express_1 = __importDefault(require("express"));
+require("./database");
+const AuthMiddleaware_1 = require("./middlewares/AuthMiddleaware");
+const AuthRoutes_1 = require("./routes/AuthRoutes");
+const BreedRoutes_1 = require("./routes/BreedRoutes");
+const PetRoutes_1 = require("./routes/PetRoutes");
+const UserRoutes_1 = require("./routes/UserRoutes");
+const app = (0, express_1.default)();
+exports.app = app;
+app.use(express_1.default.json());
+app.use('/breeds', AuthMiddleaware_1.AuthMidlewares, BreedRoutes_1.BreedRoutes);
+app.use('/users', AuthMiddleaware_1.AuthMidlewares, UserRoutes_1.UserRoutes);
+app.use('/pets', AuthMiddleaware_1.AuthMidlewares, PetRoutes_1.PetRoutes);
+app.use('/auth', AuthRoutes_1.AuthRoutes);

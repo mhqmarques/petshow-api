@@ -1,4 +1,4 @@
-export type PetRequest = {
+export interface PetRequest {
   name: string;
 
   genre: string;

@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BreedRoutes = void 0;
+const express_1 = require("express");
+const CreateBreedController_1 = require("../controllers/breedControllers/CreateBreedController");
+const DeleteBreedController_1 = require("../controllers/breedControllers/DeleteBreedController");
+const GetAllBreedsController_1 = require("../controllers/breedControllers/GetAllBreedsController");
+const UpdateBreedController_1 = require("../controllers/breedControllers/UpdateBreedController");
+const router = (0, express_1.Router)();
+exports.BreedRoutes = router;
+router.post('/', CreateBreedController_1.CreateBreedController);
+router.get('/', GetAllBreedsController_1.GetAllBreedsController);
+router.put('/:id', UpdateBreedController_1.UpdateBreedController);
+router.delete('/:id', DeleteBreedController_1.DeleteBreedController);

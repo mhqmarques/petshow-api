@@ -1,5 +1,7 @@
+import { User } from "../entities/User";
+
 declare namespace Express {
   export interface Request {
-    userId: string;
+    user?: User;
   }
 }
