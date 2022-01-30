@@ -15,13 +15,23 @@
 ### Dev Environment
 * node v16.13.2
 * npm v8.3.2
-* Typescript v4.5.5 (global npm package)
-
-### Runs a development server on localhost:3000
+* Typescript v4.5.5
+### Runs in Development Environment
 * Create a MySql database with name `petshow`
+* Create file `.env`
+* Copy keys from `.env.example` to file `.env`
+* Insert datas for connection with database
 * Run the migrations `npm run typeorm migration:run`
 * Start the application `npm run dev`
 
+### Runs in Production Environment
+* Create a MySql database with name `petshow`
+* Create file `.env`
+* Copy keys from `.env.example` to file `.env`
+* Insert datas for connection with database
+* Run the migrations `npm run typeorm migration:run`
+* Build the application `npm run build`
+* Start the application `npm start`
 
 
 
