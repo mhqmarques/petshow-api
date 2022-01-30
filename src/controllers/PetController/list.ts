@@ -1,0 +1,22 @@
+import { Request, Response } from 'express'
+import { getCustomRepository } from 'typeorm'
+import { PetRepository } from '../../repositories/PetRepository'
+import { GetAllPetsService } from '../../services/petServices/GetAllPetsService'
+
+const list = async (request: Request, response: Response) => {
+  try {
+    const petRepository = getCustomRepository(PetRepository)
+
+    const service = new GetAllPetsService(petRepository)
+
+    const pets = await service.execute()
+
+    return response.status(200).json(pets)
+  } catch (error) {
+    return response.status(400).json({
+      error: error.message,
+    })
+  }
+}
+
+export default list

@@ -1,22 +1,19 @@
-import { UserRequest } from "../../@types/UserRequest";
-import { UserRepository } from "../../repositories/UserRepository";
-import { User } from "../../entities/User";
-
+import { UserRequest } from '../../interfaces/requests/UserRequest'
+import { User } from '../../entities/User'
+import { IRepository } from '../../interfaces/IRepository'
 
 export class CreateUserService {
-  constructor(private userRepository: UserRepository) {}
+  constructor(private userRepository: IRepository<User>) {}
 
-  async execute({name, email, password}: UserRequest): Promise<User | Error> {
-    if(await this.userRepository.ormRepository.findOne({email})) {
-      return new Error('User already exists')
+  async execute({ name, email, password }: UserRequest): Promise<User> {
+    if (await this.userRepository.findOne({ email })) {
+      throw new Error('User already exists')
     }
 
-    const user = await this.userRepository.create({
+    return this.userRepository.push({
       name,
       email,
-      password
+      password,
     })
-
-    return user
   }
 }

@@ -1,15 +1,12 @@
-import { User } from "../../entities/User";
-import { UserRepository } from "../../repositories/UserRepository";
-
+import { User } from '../../entities/User'
+import { IRepository } from '../../interfaces/IRepository'
 
 export class GetAllUsersService {
-  constructor(private userRepository: UserRepository) {}
+  constructor(private userRepository: IRepository<User>) {}
 
   async execute(): Promise<User[]> {
-    const users = await this.userRepository.ormRepository.find({
-      relations: ['pets']
-    });
-
-    return users
+    return this.userRepository.find({
+      relations: ['pets'],
+    })
   }
 }

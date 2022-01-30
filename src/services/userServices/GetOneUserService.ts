@@ -1,15 +1,14 @@
-import { User } from "../../entities/User";
-import { UserRepository } from "../../repositories/UserRepository";
-
+import { User } from '../../entities/User'
+import { IRepository } from '../../interfaces/IRepository'
 
 export class GetOneUserService {
-  constructor(private userRepository: UserRepository) {}
+  constructor(private userRepository: IRepository<User>) {}
 
-  async execute(email: string): Promise<User | Error> {
-    const user = await this.userRepository.ormRepository.findOne({email});
+  async execute(email: string): Promise<User> {
+    const user = await this.userRepository.findOne({ email })
 
-    if(!user) {
-      return new Error('User does not exists!')
+    if (!user) {
+      throw new Error('User does not exists!')
     }
 
     return user

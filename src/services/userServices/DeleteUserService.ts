@@ -1,17 +1,15 @@
-import { UserRepository } from "../../repositories/UserRepository";
-
+import { DeleteResult } from 'typeorm'
+import { User } from '../../entities/User'
+import { IRepository } from '../../interfaces/IRepository'
 
 export class DeleteUserService {
-  constructor(private userRepository: UserRepository) {}
+  constructor(private userRepository: IRepository<User>) {}
 
-  async execute(id: number): Promise<boolean | Error> {
-    if(!(await this.userRepository.ormRepository.findOne(id))) {
-      return new Error('User does not exists!');
-    };
+  async execute(id: number): Promise<DeleteResult> {
+    if (!(await this.userRepository.findOne(id))) {
+      throw new Error('User does not exists!')
+    }
 
-    const result = await this.userRepository.ormRepository.delete(id)
-
-    return !!result
-
+    return this.userRepository.delete(id)
   }
 }

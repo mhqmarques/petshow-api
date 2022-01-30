@@ -1,18 +1,14 @@
 import { Router } from "express";
-import { CreateUserController } from "../controllers/userControllers/CreateUserController";
-import { DeleteUserController } from "../controllers/userControllers/DeleteUserController";
-import { GetAllUsersController } from "../controllers/userControllers/GetAllUsersController";
-import { GetOneUserController } from "../controllers/userControllers/GetOneUserController";
-import { UpdateUserController } from "../controllers/userControllers/UpdateUserController";
+import * as UserController from "../controllers/UserController"
 
 
 const router = Router();
 
-router.post('/', CreateUserController)
-router.get('/', GetAllUsersController)
-router.get('/:email', GetOneUserController)
-router.put('/:id', UpdateUserController)
-router.delete('/:id', DeleteUserController)
+router.post('/', UserController.store)
+router.get('/', UserController.list)
+router.get('/:email', UserController.show)
+router.put('/:id', UserController.update)
+router.delete('/:id', UserController.destroy)
 
 
 

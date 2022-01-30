@@ -1,28 +1,35 @@
-import { NextFunction, Request, Response } from "express";
-import jwt from  'jsonwebtoken'
-import { TokenPayload } from "../@types/TokenPayload";
+import { NextFunction, Request, Response } from 'express'
+import 'dotenv/config'
+import jwt from 'jsonwebtoken'
+import { UserRepository } from '../repositories/UserRepository'
+import { TokenPayload } from '../interfaces/TokenPayload'
+import { getCustomRepository } from 'typeorm'
 
-export const AuthMidlewares = (
-  request: Request, response: Response, next: NextFunction
+export const AuthMidlewares = async (
+  request: Request,
+  response: Response,
+  next: NextFunction
 ) => {
-  const { authorization } = request.headers;
+  const { authorization } = request.headers
 
-  if(!authorization) {
-    return response.status(401).send('No token provided');
+  if (!authorization) {
+    throw new Error('No token provided')
   }
 
-  const token = authorization.replace('Bearer', '').trim();
+  const token = authorization.replace('Bearer', '').trim()
 
   try {
     const data = jwt.verify(token, process.env.SECRET)
-    
+
     const { id } = data as TokenPayload
 
-    request.userId = id;
+    const userRepository = getCustomRepository(UserRepository)
+    const user = await userRepository.findOne(id)
 
-    return next();
+    request.user = user
+
+    return next()
   } catch {
     return response.sendStatus(401)
   }
-
 }

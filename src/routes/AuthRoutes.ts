@@ -1,10 +1,8 @@
-import { Router } from "express";
-import { AuthenticationController } from "../controllers/authControllers/AuthenticationController";
+import { Router } from 'express'
+import * as AuthenticationController from '../controllers/AuthenticationController'
 
-const router = Router();
+const router = Router()
 
-router.post('/', AuthenticationController)
-
-
+router.post('/', AuthenticationController.auth)
 
 export { router as AuthRoutes }

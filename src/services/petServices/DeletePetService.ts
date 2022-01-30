@@ -1,16 +1,15 @@
-import { PetRepository } from "../../repositories/PetRepository";
-
+import { DeleteResult } from 'typeorm'
+import { Pet } from '../../entities/Pet'
+import { IRepository } from '../../interfaces/IRepository'
 
 export class DeletePetService {
-  constructor(private petRepository: PetRepository) {}
+  constructor(private petRepository: IRepository<Pet>) {}
 
-  async execute(id: number): Promise<boolean | Error> {
-    if(!(await this.petRepository.ormRepository.findOne(id))){
-      return new Error('Pet does not exists!')
-    };
+  async execute(id: number): Promise<DeleteResult> {
+    if (!(await this.petRepository.findOne(id))) {
+      throw new Error('Pet does not exists!')
+    }
 
-    const result = await this.petRepository.ormRepository.delete(id);
-
-    return !!result
+    return await this.petRepository.delete(id)
   }
 }

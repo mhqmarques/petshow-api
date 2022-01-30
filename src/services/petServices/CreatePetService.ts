@@ -1,38 +1,41 @@
-import { PetRequest } from "../../@types/PetRequest";
-import { BreedRepositoy } from "../../repositories/BreedRepository";
-import { PetRepository } from "../../repositories/PetRepository";
-import { UserRepository } from "../../repositories/UserRepository";
-import { Pet } from "../../entities/Pet";
-
+import { IRepository } from '../../interfaces/IRepository'
+import { PetRequest } from '../../interfaces/requests/PetRequest'
+import { Pet } from '../../entities/Pet'
+import { Breed } from '../../entities/Breed'
+import { User } from '../../entities/User'
 
 export class CreatePetService {
   constructor(
-    private petRepository: PetRepository,
-    private breedRepository: BreedRepositoy,
-    private userRepository: UserRepository
+    private petRepository: IRepository<Pet>,
+    private breedRepository: IRepository<Breed>,
+    private userRepository: IRepository<User>
   ) {}
 
-  async execute({name, genre, description, breed_id, user_id}: PetRequest): Promise<Pet | Error> {
-    if(await this.petRepository.ormRepository.findOne({name, user_id})) {
-      return new Error('Already exist a pet with this name for this owner!')
+  async execute({
+    name,
+    genre,
+    description,
+    breed_id,
+    user_id,
+  }: PetRequest): Promise<Pet> {
+    if (await this.petRepository.findOne({ name, user_id })) {
+      throw new Error('Already exist a pet with this name for this owner!')
     }
 
-    if(!await this.breedRepository.ormRepository.findOne(breed_id)) {
-      return new Error('Breed does not exists!')
+    if (!(await this.breedRepository.findOne(breed_id))) {
+      throw new Error('Breed does not exists!')
     }
 
-    if(!await this.userRepository.ormRepository.findOne(user_id)) {
-      return new Error('User does not exists!')
+    if (!(await this.userRepository.findOne(user_id))) {
+      throw new Error('User does not exists!')
     }
 
-    const pet = await this.petRepository.create({
+    return this.petRepository.push({
       name,
       genre,
       description,
       breed_id,
-      user_id
+      user_id,
     })
-
-    return pet
   }
 }

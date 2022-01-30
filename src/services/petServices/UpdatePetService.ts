@@ -1,17 +1,23 @@
-import { Pet } from "../../entities/Pet";
-import { UpdatePetRequest } from "../../@types/UpdatePetRequest";
-import { PetRepository } from "../../repositories/PetRepository";
-
+import { Pet } from '../../entities/Pet'
+import { IRepository } from '../../interfaces/IRepository'
+import { UpdatePetRequest } from '../../interfaces/requests/UpdatePetRequest'
 
 export class UpdatePetService {
-  constructor(private petRepository: PetRepository) {}
+  constructor(private petRepository: IRepository<Pet>) {}
 
-  async execute({ id, name, genre, description, user_id, breed_id }: UpdatePetRequest): Promise<Pet | Error> {
-    const pet = await this.petRepository.ormRepository.findOne(id);
+  async execute({
+    id,
+    name,
+    genre,
+    description,
+    user_id,
+    breed_id,
+  }: UpdatePetRequest): Promise<Pet> {
+    const pet = await this.petRepository.findOne(id)
 
-    if(!pet) {
-      return new Error('Pet does not exists!')
-    };
+    if (!pet) {
+      throw new Error('Pet does not exists!')
+    }
 
     pet.name = name ? name : pet.name
     pet.genre = genre ? genre : pet.genre
@@ -19,8 +25,6 @@ export class UpdatePetService {
     pet.user_id = user_id ? user_id : pet.user_id
     pet.breed_id = breed_id ? breed_id : pet.breed_id
 
-    await this.petRepository.ormRepository.save(pet)
-
-    return pet
+    return this.petRepository.save(pet)
   }
 }

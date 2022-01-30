@@ -1,15 +1,12 @@
-import { Pet } from "../../entities/Pet";
-import { PetRepository } from "../../repositories/PetRepository";
-
+import { Pet } from '../../entities/Pet'
+import { IRepository } from '../../interfaces/IRepository'
 
 export class GetAllPetsService {
-  constructor(private petRepository: PetRepository) {}
+  constructor(private petRepository: IRepository<Pet>) {}
 
   async execute(): Promise<Pet[]> {
-    const pets = await this.petRepository.ormRepository.find({
-      relations: ['user', 'breed']
+    return this.petRepository.find({
+      relations: ['user', 'breed'],
     })
-
-    return pets
   }
 }

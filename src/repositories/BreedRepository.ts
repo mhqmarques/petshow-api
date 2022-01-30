@@ -1,20 +1,12 @@
-import { getRepository, Repository } from "typeorm";
-import { BreedRequest } from "../@types/BreedRequest";
-import { Breed } from "../entities/Breed";
+import { EntityRepository, Repository } from 'typeorm'
+import { Breed } from '../entities/Breed'
+import { BreedRequest } from '../interfaces/requests/BreedRequest'
 
-export class BreedRepositoy {
-  public ormRepository: Repository<Breed>;
+@EntityRepository(Breed)
+export class BreedRepositoy extends Repository<Breed> {
+  async push(breedData: BreedRequest): Promise<Breed> {
+    const breed = this.create(breedData)
 
-  constructor() {
-    this.ormRepository = getRepository(Breed);
-
-  }
-
-  async create(breedData: BreedRequest): Promise<Breed> {
-    const breed = this.ormRepository.create(breedData);
-
-    await this.ormRepository.save(breed);
-    
-    return breed
+    return await this.save(breed)
   }
 }

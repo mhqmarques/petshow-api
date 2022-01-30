@@ -1,19 +1,15 @@
 import { Router } from "express";
-import { CreatePetController } from "../controllers/petControllers/CreatePetController";
-import { DeletePetController } from "../controllers/petControllers/DeletePetController";
-import { GetAllPetsController } from "../controllers/petControllers/GetAllPetsController";
-import { GetPetByNameController } from "../controllers/petControllers/GetPetByNameController";
-import { UpdatePetController } from "../controllers/petControllers/UpdatePetController";
+import * as PetController from '../controllers/PetController'
 
 
 
 const router = Router();
 
-router.post('/', CreatePetController)
-router.get('/', GetAllPetsController)
-router.get('/:name', GetPetByNameController)
-router.put('/:id', UpdatePetController)
-router.delete('/:id', DeletePetController)
+router.post('/', PetController.store)
+router.get('/', PetController.list)
+router.get('/:name', PetController.show)
+router.put('/:id', PetController.update)
+router.delete('/:id', PetController.destroy)
 
 
 

@@ -1,23 +1,18 @@
-import { BreedRequest } from "../../@types/BreedRequest";
-import { Breed } from "../../entities/Breed";
-import { BreedRepositoy } from "../../repositories/BreedRepository";
+import { BreedRequest } from '../../interfaces/requests/BreedRequest'
+import { Breed } from '../../entities/Breed'
+import { IRepository } from '../../interfaces/IRepository'
 
 export class CreateBreedService {
+  constructor(private breedRepository: IRepository<Breed>) {}
 
-  constructor(private breedRepository: BreedRepositoy) {}
-  
-  async execute({ name, description }: BreedRequest ): Promise<Breed | Error> {
-     
-    if(await this.breedRepository.ormRepository.findOne({name})) {
-      return new Error('Breed already exists')
+  async execute({ name, description }: BreedRequest): Promise<Breed> {
+    if (await this.breedRepository.findOne({ name })) {
+      throw new Error('Breed already exists')
     }
 
-    const breed = await this.breedRepository.create({
+    return this.breedRepository.push({
       name,
-      description
+      description,
     })
-
-    return breed
-
   }
 }

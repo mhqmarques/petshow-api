@@ -1,0 +1,23 @@
+import { Request, Response } from 'express'
+import { getCustomRepository } from 'typeorm'
+import { PetRepository } from '../../repositories/PetRepository'
+import { DeletePetService } from '../../services/petServices/DeletePetService'
+
+const destroy = async (request: Request, response: Response) => {
+  try {
+    const petRepository = getCustomRepository(PetRepository)
+    const { id } = request.params
+
+    const service = new DeletePetService(petRepository)
+
+    const result = await service.execute(+id)
+
+    return response.status(202).json(result)
+  } catch (error) {
+    return response.status(400).json({
+      error: error.message,
+    })
+  }
+}
+
+export default destroy
