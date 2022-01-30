@@ -2,6 +2,7 @@ import { Router } from "express";
 import * as PetController from '../controllers/PetController'
 
 
+// CRUD
 
 const router = Router();
 
@@ -11,6 +12,4 @@ router.get('/:name', PetController.show)
 router.put('/:id', PetController.update)
 router.delete('/:id', PetController.destroy)
 
-
-
-export { router as PetRoutes }
+export default router

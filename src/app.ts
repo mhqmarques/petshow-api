@@ -3,7 +3,7 @@ import "./database"
 import { AuthMidlewares } from './middlewares/AuthMiddleaware';
 import { AuthRoutes } from './routes/AuthRoutes';
 import { BreedRoutes } from './routes/BreedRoutes';
-import { PetRoutes } from './routes/PetRoutes';
+import PetRoutes from './routes/PetRoutes';
 import { UserRoutes } from './routes/UserRoutes';
 
 const app = express();
