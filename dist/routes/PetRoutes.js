@@ -19,13 +19,15 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.PetRoutes = void 0;
 const express_1 = require("express");
 const PetController = __importStar(require("../controllers/PetController"));
-// CRUD
+const validateMiddleware_1 = require("../middlewares/validateMiddleware");
+const PetSchema = __importStar(require("../validate/PetSchema"));
 const router = (0, express_1.Router)();
-router.post('/', PetController.store);
+exports.PetRoutes = router;
+router.post('/', (0, validateMiddleware_1.validateMiddleware)(PetSchema.store), PetController.store);
 router.get('/', PetController.list);
 router.get('/:name', PetController.show);
-router.put('/:id', PetController.update);
+router.put('/:id', (0, validateMiddleware_1.validateMiddleware)(PetSchema.store), PetController.update);
 router.delete('/:id', PetController.destroy);
-exports.default = router;

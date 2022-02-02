@@ -5,7 +5,7 @@ import { UserRepository } from '../repositories/UserRepository'
 import { TokenPayload } from '../interfaces/TokenPayload'
 import { getCustomRepository } from 'typeorm'
 
-export const AuthMidlewares = async (
+export const authMiddleware = async (
   request: Request,
   response: Response,
   next: NextFunction
@@ -19,7 +19,7 @@ export const AuthMidlewares = async (
   const token = authorization.replace('Bearer', '').trim()
 
   try {
-    const data = jwt.verify(token, process.env.SECRET)
+    const data = jwt.verify(token, process.env.SECRET!)
 
     const { id } = data as TokenPayload
 

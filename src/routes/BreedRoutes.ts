@@ -1,14 +1,17 @@
-import { Router } from "express";
-import * as BreedController from "../controllers/BreedController"
+import { Router } from 'express'
+import { validateMiddleware } from '../middlewares/validateMiddleware'
+import * as BreedSchema from '../validate/BreedSchema'
+import * as BreedController from '../controllers/BreedController'
 
+const router = Router()
 
-const router = Router();
-
-router.post('/', BreedController.store)
+router.post('/', validateMiddleware(BreedSchema.store), BreedController.store)
 router.get('/', BreedController.list)
-router.put('/:id', BreedController.update)
+router.put(
+  '/:id',
+  validateMiddleware(BreedSchema.update),
+  BreedController.update
+)
 router.delete('/:id', BreedController.destroy)
-
-
 
 export { router as BreedRoutes }

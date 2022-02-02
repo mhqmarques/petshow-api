@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken'
 import { UserRepository } from '../../repositories/UserRepository'
 import { GetOneUserService } from '../../services/userServices/GetOneUserService'
 import { getCustomRepository } from 'typeorm'
+import { string } from 'yup/lib/locale'
 
 const auth = async (request: Request, response: Response) => {
   try {
@@ -19,7 +20,7 @@ const auth = async (request: Request, response: Response) => {
       return response.status(401).send('Password is not valid')
     }
 
-    const token = jwt.sign({ id: result.id }, process.env.SECRET, {
+    const token = jwt.sign({ id: result.id }, process.env.SECRET!, {
       expiresIn: '1d',
     })
 

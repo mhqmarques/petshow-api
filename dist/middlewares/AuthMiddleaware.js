@@ -3,12 +3,12 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AuthMidlewares = void 0;
+exports.authMiddleware = void 0;
 require("dotenv/config");
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const UserRepository_1 = require("../repositories/UserRepository");
 const typeorm_1 = require("typeorm");
-const AuthMidlewares = async (request, response, next) => {
+const authMiddleware = async (request, response, next) => {
     const { authorization } = request.headers;
     if (!authorization) {
         throw new Error('No token provided');
@@ -26,4 +26,4 @@ const AuthMidlewares = async (request, response, next) => {
         return response.sendStatus(401);
     }
 };
-exports.AuthMidlewares = AuthMidlewares;
+exports.authMiddleware = authMiddleware;

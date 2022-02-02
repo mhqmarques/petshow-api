@@ -21,10 +21,12 @@ var __importStar = (this && this.__importStar) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BreedRoutes = void 0;
 const express_1 = require("express");
+const validateMiddleware_1 = require("../middlewares/validateMiddleware");
+const BreedSchema = __importStar(require("../validate/BreedSchema"));
 const BreedController = __importStar(require("../controllers/BreedController"));
 const router = (0, express_1.Router)();
 exports.BreedRoutes = router;
-router.post('/', BreedController.store);
+router.post('/', (0, validateMiddleware_1.validateMiddleware)(BreedSchema.store), BreedController.store);
 router.get('/', BreedController.list);
-router.put('/:id', BreedController.update);
+router.put('/:id', (0, validateMiddleware_1.validateMiddleware)(BreedSchema.update), BreedController.update);
 router.delete('/:id', BreedController.destroy);

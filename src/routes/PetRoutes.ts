@@ -1,15 +1,14 @@
-import { Router } from "express";
+import { Router } from 'express'
 import * as PetController from '../controllers/PetController'
+import { validateMiddleware } from '../middlewares/validateMiddleware'
+import * as PetSchema from '../validate/PetSchema'
 
+const router = Router()
 
-// CRUD
-
-const router = Router();
-
-router.post('/', PetController.store)
+router.post('/', validateMiddleware(PetSchema.store), PetController.store)
 router.get('/', PetController.list)
 router.get('/:name', PetController.show)
-router.put('/:id', PetController.update)
+router.put('/:id', validateMiddleware(PetSchema.store), PetController.update)
 router.delete('/:id', PetController.destroy)
 
-export default router
+export { router as PetRoutes }
