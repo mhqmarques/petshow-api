@@ -1,4 +1,5 @@
 import express from 'express'
+import cors from 'cors'
 import './database'
 import { authMiddleware } from './middlewares/authMiddleaware'
 import { AuthRoutes } from './routes/AuthRoutes'
@@ -8,6 +9,7 @@ import { UserRoutes } from './routes/UserRoutes'
 
 const app = express()
 
+app.use(cors())
 app.use(express.json())
 
 app.use('/breeds', authMiddleware, BreedRoutes)

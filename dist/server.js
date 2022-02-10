@@ -10,7 +10,7 @@ const normalizePort = (numPort) => {
     }
     return numPort >= 0 ? numPort : 3000;
 };
-const port = normalizePort(process.env.PORT ?? '3000');
+const port = normalizePort(process.env.PORT ?? '8080');
 const start = (port) => {
     try {
         app_1.app.listen(port, () => {

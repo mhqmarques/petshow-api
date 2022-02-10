@@ -11,7 +11,7 @@ const normalizePort = (numPort: number | string) => {
   return numPort >= 0 ? numPort : 3000
 }
 
-const port = normalizePort(process.env.PORT ?? '3000')
+const port = normalizePort(process.env.PORT ?? '8080')
 
 const start = (port: number | string) => {
   try {
