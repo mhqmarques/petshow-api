@@ -4,7 +4,7 @@ const typeorm_1 = require("typeorm");
 const BreedRepository_1 = require("../../repositories/BreedRepository");
 const PetRepository_1 = require("../../repositories/PetRepository");
 const UserRepository_1 = require("../../repositories/UserRepository");
-const CreatePetService_1 = require("../../services/petServices/CreatePetService");
+const CreatePetService_1 = require("../../services/PetServices/CreatePetService");
 const store = async (request, response) => {
     try {
         const petRepository = (0, typeorm_1.getCustomRepository)(PetRepository_1.PetRepository);

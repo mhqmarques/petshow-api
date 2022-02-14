@@ -2,7 +2,7 @@ import { Request, Response } from 'express'
 import { getCustomRepository } from 'typeorm'
 import { UserRequest } from '../../interfaces/requests/UserRequest'
 import { UserRepository } from '../../repositories/UserRepository'
-import { UpdateUserService } from '../../services/userServices/UpdateUserService'
+import { UpdateUserService } from '../../services/UserServices/UpdateUserService'
 
 const update = async (request: Request, response: Response) => {
   try {
