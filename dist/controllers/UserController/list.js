@@ -12,7 +12,8 @@ const list = async (request, response) => {
     }
     catch (error) {
         return response.status(400).json({
-            error: error.message,
+            type: error.name,
+            message: error.message,
         });
     }
 };

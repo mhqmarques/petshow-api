@@ -15,7 +15,8 @@ const destroy = async (request: Request, response: Response) => {
     return response.status(202).json(result)
   } catch (error) {
     return response.status(400).json({
-      error: error.message,
+      type: error.name,
+      message: error.message,
     })
   }
 }

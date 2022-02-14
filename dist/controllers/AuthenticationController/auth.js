@@ -33,7 +33,8 @@ const auth = async (request, response) => {
     }
     catch (error) {
         response.status(401).json({
-            error: error.message,
+            type: error.name,
+            message: error.message,
         });
     }
 };

@@ -16,7 +16,10 @@ const auth = async (request: Request, response: Response) => {
     const result = await service.execute(email)
     const isValidPassword = await bcrypt.compare(password, result.password)
     if (!isValidPassword) {
-      return response.status(401).send('Password is not valid')
+      return response.status(401).json({
+        type: 'Error',
+        message: 'Password is not valid',
+      })
     }
 
     const token = jwt.sign({ id: result.id }, process.env.SECRET!, {
@@ -33,7 +36,8 @@ const auth = async (request: Request, response: Response) => {
     })
   } catch (error) {
     response.status(401).json({
-      error: error.message,
+      type: error.name,
+      message: error.message,
     })
   }
 }
