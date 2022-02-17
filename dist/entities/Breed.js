@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Breed = void 0;
 const typeorm_1 = require("typeorm");
+const Pet_1 = require("./Pet");
 let Breed = class Breed {
     constructor() {
         if (!this.id) {
@@ -30,6 +31,10 @@ __decorate([
     (0, typeorm_1.Column)(),
     __metadata("design:type", String)
 ], Breed.prototype, "description", void 0);
+__decorate([
+    (0, typeorm_1.OneToMany)(() => Pet_1.Pet, (pet) => pet.breed),
+    __metadata("design:type", Array)
+], Breed.prototype, "pets", void 0);
 Breed = __decorate([
     (0, typeorm_1.Entity)('breeds'),
     __metadata("design:paramtypes", [])

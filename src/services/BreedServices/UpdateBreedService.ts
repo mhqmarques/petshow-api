@@ -1,10 +1,11 @@
 import { Breed } from '../../entities/Breed'
 import { IRepository } from '../../interfaces/IRepository'
+import { UpdateBreedRequest } from '../../interfaces/requests/UpdateBreedRequest'
 
 export class UpdateBreedService {
   constructor(private breedRepository: IRepository<Breed>) {}
 
-  async execute({ id, name, description }: Breed): Promise<Breed> {
+  async execute({ id, name, description }: UpdateBreedRequest): Promise<Breed> {
     const breed = await this.breedRepository.findOne(id)
 
     if (!breed) {

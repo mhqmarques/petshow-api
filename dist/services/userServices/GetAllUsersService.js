@@ -7,7 +7,7 @@ class GetAllUsersService {
     }
     async execute() {
         return this.userRepository.find({
-            relations: ['pets'],
+            relations: ['pets', 'pets.breed'],
         });
     }
 }

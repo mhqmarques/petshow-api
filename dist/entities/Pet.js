@@ -41,7 +41,7 @@ __decorate([
     __metadata("design:type", Number)
 ], Pet.prototype, "user_id", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => User_1.User),
+    (0, typeorm_1.ManyToOne)(() => User_1.User, (user) => user.pets),
     (0, typeorm_1.JoinColumn)({ name: 'user_id' }),
     __metadata("design:type", User_1.User)
 ], Pet.prototype, "user", void 0);
@@ -50,7 +50,7 @@ __decorate([
     __metadata("design:type", Number)
 ], Pet.prototype, "breed_id", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => Breed_1.Breed),
+    (0, typeorm_1.ManyToOne)(() => Breed_1.Breed, (breed) => breed.pets),
     (0, typeorm_1.JoinColumn)({ name: 'breed_id' }),
     __metadata("design:type", Breed_1.Breed)
 ], Pet.prototype, "breed", void 0);
