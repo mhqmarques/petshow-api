@@ -7,7 +7,7 @@ require("dotenv/config");
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const UserRepository_1 = require("../../repositories/UserRepository");
-const GetOneUserService_1 = require("../../services/userServices/GetOneUserService");
+const GetOneUserService_1 = require("../../services/UserServices/GetOneUserService");
 const typeorm_1 = require("typeorm");
 const auth = async (request, response) => {
     try {
@@ -17,7 +17,10 @@ const auth = async (request, response) => {
         const result = await service.execute(email);
         const isValidPassword = await bcryptjs_1.default.compare(password, result.password);
         if (!isValidPassword) {
-            return response.status(401).send('Password is not valid');
+            return response.status(401).json({
+                type: 'Error',
+                message: 'Password is not valid',
+            });
         }
         const token = jsonwebtoken_1.default.sign({ id: result.id }, process.env.SECRET, {
             expiresIn: '1d',

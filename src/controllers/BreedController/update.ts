@@ -1,7 +1,7 @@
 import { Request, Response } from 'express'
 import { getCustomRepository } from 'typeorm'
 import { BreedRepositoy } from '../../repositories/BreedRepository'
-import { UpdateBreedService } from '../../services/breedServices/UpdateBreedService'
+import { UpdateBreedService } from '../../services/BreedServices/UpdateBreedService'
 
 const update = async (request: Request, response: Response) => {
   try {

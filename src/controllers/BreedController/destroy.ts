@@ -1,7 +1,7 @@
 import { Request, Response } from 'express'
 import { getCustomRepository } from 'typeorm'
 import { BreedRepositoy } from '../../repositories/BreedRepository'
-import { DeleteBreedService } from '../../services/breedServices/DeleteBreedService'
+import { DeleteBreedService } from '../../services/BreedServices/DeleteBreedService'
 
 const destroy = async (request: Request, response: Response) => {
   try {

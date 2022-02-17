@@ -1,7 +1,7 @@
 import { Request, Response } from 'express'
 import { getCustomRepository } from 'typeorm'
 import { PetRepository } from '../../repositories/PetRepository'
-import { GetPetByNameService } from '../../services/petServices/GetPetByNameService'
+import { GetPetByNameService } from '../../services/PetServices/GetPetByNameService'
 
 const show = async (request: Request, response: Response) => {
   try {

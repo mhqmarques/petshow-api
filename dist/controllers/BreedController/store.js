@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const typeorm_1 = require("typeorm");
 const BreedRepository_1 = require("../../repositories/BreedRepository");
-const CreateBreedService_1 = require("../../services/breedServices/CreateBreedService");
+const CreateBreedService_1 = require("../../services/BreedServices/CreateBreedService");
 const store = async (request, response) => {
     try {
         const breedRepository = (0, typeorm_1.getCustomRepository)(BreedRepository_1.BreedRepositoy);

@@ -3,7 +3,7 @@ import 'dotenv/config'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { UserRepository } from '../../repositories/UserRepository'
-import { GetOneUserService } from '../../services/userServices/GetOneUserService'
+import { GetOneUserService } from '../../services/UserServices/GetOneUserService'
 import { getCustomRepository } from 'typeorm'
 
 const auth = async (request: Request, response: Response) => {

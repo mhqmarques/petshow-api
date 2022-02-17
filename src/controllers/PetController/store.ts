@@ -4,7 +4,7 @@ import { PetRequest } from '../../interfaces//requests/PetRequest'
 import { BreedRepositoy } from '../../repositories/BreedRepository'
 import { PetRepository } from '../../repositories/PetRepository'
 import { UserRepository } from '../../repositories/UserRepository'
-import { CreatePetService } from '../../services/petServices/CreatePetService'
+import { CreatePetService } from '../../services/PetServices/CreatePetService'
 
 const store = async (request: Request, response: Response) => {
   try {
