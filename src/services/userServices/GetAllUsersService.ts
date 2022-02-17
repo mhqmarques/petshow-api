@@ -6,7 +6,7 @@ export class GetAllUsersService {
 
   async execute(): Promise<User[]> {
     return this.userRepository.find({
-      relations: ['pets'],
+      relations: ['pets', 'pets.breed'],
     })
   }
 }

@@ -1,21 +1,23 @@
-import {Entity, Column, PrimaryColumn} from 'typeorm';
+import { Entity, Column, PrimaryColumn, OneToMany } from 'typeorm'
+import { Pet } from './Pet'
 
 @Entity('breeds')
 export class Breed {
-
   @PrimaryColumn()
-  id: number;
+  id: number
 
   @Column()
-  name: string;
+  name: string
 
   @Column()
-  description: string;
+  description: string
+
+  @OneToMany(() => Pet, (pet) => pet.breed)
+  pets: Pet[]
 
   constructor() {
-    if(!this.id) {
+    if (!this.id) {
       this.id = Math.floor((Math.random() * Date.now()) / 100000)
     }
   }
 }
-

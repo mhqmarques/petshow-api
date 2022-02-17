@@ -1,35 +1,34 @@
-import { Entity, Column, PrimaryColumn, ManyToOne, JoinColumn } from 'typeorm';
-import { Breed } from './Breed';
-import { User } from './User';
+import { Entity, Column, PrimaryColumn, ManyToOne, JoinColumn } from 'typeorm'
+import { Breed } from './Breed'
+import { User } from './User'
 
 @Entity('pets')
 export class Pet {
-
   @PrimaryColumn()
-  id: number;
+  id: number
 
   @Column()
-  name: string;
+  name: string
 
   @Column()
-  genre: string;
+  genre: string
 
   @Column()
-  description: string;
+  description: string
 
   @Column()
-  user_id: number;
+  user_id: number
 
-  @ManyToOne(() => User)
-  @JoinColumn({name: 'user_id'})
-  user: User;
+  @ManyToOne(() => User, (user) => user.pets)
+  @JoinColumn({ name: 'user_id' })
+  user: User
 
   @Column()
-  breed_id: number;
+  breed_id: number
 
-  @ManyToOne(() => Breed)
-  @JoinColumn({ name: 'breed_id'})
-  breed: Breed;
+  @ManyToOne(() => Breed, (breed) => breed.pets)
+  @JoinColumn({ name: 'breed_id' })
+  breed: Breed
 
   constructor() {
     if (!this.id) {
